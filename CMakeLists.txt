@@ -34,6 +34,7 @@ OPTION(BUILD_DOXYGEN_DOCS "Create Doxygen API documentation (requires doxygen)" 
 OPTION(BUILD_NIFTYSIM_TESTS "Build unit tests" OFF)
 
 option(TLED_USE_TEXTURE_OBJECTS "Use CUDA texture objects for CUDA>11.9" ON)
+option(SET_CUDA_ARCH "Set the CUDA architecture for the GPU" "70")
 
 IF (USE_CUDA) 
   OPTION(USE_GPU_GP_CONTACT "Use general-purpose CUDA contact modelling code (requires a CUDA device with Fermi architecture or newer, CUDA toolkit version >= 4.2). Please set NIFTYSIM_CUDA_{ARCH,CODE} according to your hardware." OFF)   
@@ -117,7 +118,7 @@ IF(USE_CUDA)
 
   MESSAGE(STATUS "CUDA_INCLUDE_DIRS=${CUDA_INCLUDE_DIRS}")
 
-  set(CMAKE_CUDA_ARCHITECTURES 86)
+  set(CMAKE_CUDA_ARCHITECTURES ${SET_CUDA_ARCH})
 
     FIND_PATH(CUDA_SDK_COMMON_INCLUDE_DIR
       helper_cuda.h
@@ -137,8 +138,8 @@ ENDIF(USE_CUDA)
 
 #-----------------------------------------------------------------------------
 IF (USE_GPU_GP_CONTACT)
-    SET(NIFTYSIM_CUDA_ARCH "compute_86" CACHE STRING "GPU architecture")
-    SET(NIFTYSIM_CUDA_CODE "sm_86" CACHE STRING "GPU back-end target")
+    SET(NIFTYSIM_CUDA_ARCH "compute_${SET_CUDA_ARCH}" CACHE STRING "GPU architecture")
+    SET(NIFTYSIM_CUDA_CODE "sm_${SET_CUDA_ARCH}" CACHE STRING "GPU back-end target")
     SET(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS};-gencode=arch=${NIFTYSIM_CUDA_ARCH},code=${NIFTYSIM_CUDA_CODE};-D_USE_THRUST_;-D_USE_CUDA_ATOMICS;-DGPU_GP_CONTACT")
     SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DGPU_GP_CONTACT") 
 
