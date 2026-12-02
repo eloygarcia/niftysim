@@ -1,5 +1,58 @@
+# CMake Build Files
 CMakeCache.txt
-CMakeFiles
-Makefile
+CMakeFiles/
+CMakeUserPresets.json
 cmake_install.cmake
 install_manifest.txt
+Makefile
+
+# Build Directories
+build/
+cmake_build/
+*_build/
+
+# IDE Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+*.out
+
+# CUDA/Object Files
+*.o
+*.a
+*.so
+*.cubin
+*.fatbin
+
+# Compiled Binaries (source tree)
+source/niftysim
+source/niftysim.exe
+
+# Testing
+*.test
+test_output/
+
